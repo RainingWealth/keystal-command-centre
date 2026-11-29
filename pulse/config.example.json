@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "timezone": "Asia/Singapore",
+  "currency": "SGD",
+  "stale_days": 30,
+  "lead_window_days": 90,
+  "max_pages": 50,
+  "request_timeout_s": 20,
+  "run_deadline_s": 300,
+  "max_cases": 40,
+  "max_leads": 30,
+  "businesses": [
+    {"id": "insurance", "name": "Insurance", "counted": true},
+    {"id": "gi", "name": "General insurance", "counted": false, "note_code": "gi_exited"},
+    {"id": "loans", "name": "Loans", "counted": true},
+    {"id": "ai", "name": "AI Agency", "counted": true}
+  ],
+  "money_fields": {"income": "Income (S$)", "income_status": "Income status", "case_size": "Case size (S$)"},
+  "income_status_map": {"pending": "pending", "paid": "paid", "clawed back": "clawed_back"},
+  "sources": [
+    {
+      "system": "clickup", "id": "LIST_ID_LIFE_NB", "name": "Life new business",
+      "business": "insurance", "type": "Life", "kind": "cases", "legacy": false,
+      "statuses": {"case in": "open", "proposal sent": "open", "sign case": "submitted", "underwriting": "submitted", "closed": "closed_won"}
+    },
+    {
+      "system": "clickup", "id": "LIST_ID_EB_NB", "name": "EB new business",
+      "business": "insurance", "type": "Employee benefits", "kind": "cases", "legacy": false,
+      "statuses": {"leads": "lead:outstanding", "pending expiry": "open", "quote request": "open", "proposal sent": "open", "closed": "submitted", "collected premium": "closed_won"}
+    },
+    {
+      "system": "clickup", "id": "LIST_ID_LEGACY_LEADS", "name": "Legacy insurance leads",
+      "business": "insurance", "type": "Personal insurance", "kind": "leads", "legacy": true,
+      "statuses": {"new leads": "outstanding", "to follow up later": "contacted", "do proposal": "potential", "graveyard": "dead", "prospect bank": "dormant", "done deal!": "converted"}
+    },
+    {
+      "system": "airtable", "base": "appPLACEHOLDER00001", "table": "tblPLACEHOLDER0001", "name": "Keyman prospects",
+      "business": "insurance", "type": "Keyman", "kind": "leads", "legacy": false,
+      "status_field": "fldPLACEHOLDER0001", "name_field": "fldPLACEHOLDER0002", "updated_field": null,
+      "statuses": {"research": "to_review", "qualified for outreach": "outstanding", "contacted": "contacted", "replied": "contacted", "meeting booked": "potential", "meeting held": "potential", "proposal": "potential", "won": "converted", "lost": "dead"}
+    }
+  ],
+  "excluded": ["servicing_lists", "legacy_gi_cases", "client_work_lists", "airtable_opportunities", "lead_bases_without_status", "meta_jotform_brevo_ticktick_calendar"],
+  "unknowns": ["meetings_calendar_revoked", "conversations_no_source"]
+}

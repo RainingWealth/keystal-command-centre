@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "timezone": "Asia/Singapore",
+  "currency": "SGD",
+  "stale_days": 30,
+  "lead_window_days": 90,
+  "max_pages": 50,
+  "request_timeout_s": 20,
+  "run_deadline_s": 300,
+  "max_cases": 40,
+  "max_leads": 30,
+  "businesses": [
+    {"id": "insurance", "name": "Insurance", "counted": true},
+    {"id": "gi", "name": "General insurance", "counted": false, "note_code": "gi_exited"}
+  ],
+  "money_fields": {"income": "Income (S$)", "income_status": "Income status", "case_size": "Case size (S$)"},
+  "income_status_map": {"pending": "pending", "paid": "paid", "clawed back": "clawed_back"},
+  "sources": [
+    {
+      "system": "clickup", "id": "10101", "name": "Invented life cases",
+      "business": "insurance", "type": "Life", "kind": "cases", "legacy": false,
+      "statuses": {"case in": "open", "proposal sent": "open", "sign case": "submitted", "closed": "closed_won", "collected premium": "closed_won", "cancelled": "closed_lost"}
+    },
+    {
+      "system": "clickup", "id": "20202", "name": "Invented general cases",
+      "business": "gi", "type": "General", "kind": "cases", "legacy": false,
+      "statuses": {"case in": "open"}
+    },
+    {
+      "system": "clickup", "id": "30303", "name": "Invented legacy leads",
+      "business": "insurance", "type": "Personal", "kind": "leads", "legacy": true,
+      "statuses": {"new leads": "outstanding", "to follow up later": "contacted"}
+    },
+    {
+      "system": "airtable", "base": "appA1B2C3D4E5F6G7", "table": "tblA1B2C3D4E5F6G7", "name": "Invented table leads",
+      "business": "insurance", "type": "Keyman", "kind": "leads", "legacy": false,
+      "status_field": "fldA1B2C3D4E5F6G7H", "name_field": "fldB1C2D3E4F5G6H7I", "updated_field": "fldC1D2E3F4G5H6I7J",
+      "statuses": {"research": "to_review", "qualified for outreach": "outstanding", "contacted": "contacted", "meeting booked": "potential", "won": "converted", "lost": "dead"}
+    }
+  ],
+  "excluded": ["invented_excluded_code"],
+  "unknowns": ["invented_unknown_code"]
+}

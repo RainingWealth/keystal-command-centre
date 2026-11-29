@@ -1,0 +1,9 @@
+{
+  "records": [
+    {"id":"recA1B2C3D4E5F6G7","createdTime":"2026-11-20T01:00:00.000Z","fields":{"fldA1B2C3D4E5F6G7H":"Research","fldB1C2D3E4F5G6H7I":"Research Sample","fldC1D2E3F4G5H6I7J":"2026-11-20T01:00:00.000Z"}},
+    {"id":"recB1C2D3E4F5G6H7","createdTime":"2026-10-01T01:00:00.000Z","fields":{"fldA1B2C3D4E5F6G7H":"Qualified for Outreach","fldB1C2D3E4F5G6H7I":"Stale Sample","fldC1D2E3F4G5H6I7J":"2026-10-01T01:00:00.000Z"}},
+    {"id":"recC1D2E3F4G5H6I7","createdTime":"2026-11-23T01:00:00.000Z","fields":{"fldA1B2C3D4E5F6G7H":"Contacted","fldB1C2D3E4F5G6H7I":"Contact Sample","fldC1D2E3F4G5H6I7J":"2026-11-23T01:00:00.000Z"}},
+    {"id":"recD1E2F3G4H5I6J7","createdTime":"2026-11-22T01:00:00.000Z","fields":{"fldA1B2C3D4E5F6G7H":"Meeting Booked","fldB1C2D3E4F5G6H7I":"Potential Sample","fldC1D2E3F4G5H6I7J":"2026-11-22T01:00:00.000Z"}},
+    {"id":"recE1F2G3H4I5J6K7","createdTime":"2026-11-24T01:00:00.000Z","fields":{"fldB1C2D3E4F5G6H7I":"No Status Sample","fldC1D2E3F4G5H6I7J":"2026-11-24T01:00:00.000Z"}}
+  ]
+}
