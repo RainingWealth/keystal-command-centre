@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Pulse</title>
+<style>
+:root {
+  color-scheme: dark;
+  --navy:#141A2E;
+  --navy-2:#1E2642;
+  --navy-3:#283153;
+  --mint:#98E2C6;
+  --on-mint:#141A2E;
+  --text:#F2F6F8;
+  --text-2:#B4BDD0;
+  --text-3:#8D97AE;
+  --pink:#FF3D8B;
+  --on-pink:#141A2E;
+  --hair:rgba(242,246,248,.08);
+  --lead-1:#2F7A63;
+  --lead-2:#5DB89A;
+  --lead-3:#98E2C6;
+  --dead:#4A5370;
+  --focus:#98E2C6;
+  --press:transform scale(.97);
+  --spring:300ms cubic-bezier(.2,.9,.3,1);
+  --fade:150ms ease;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  color:var(--text);
+  background:var(--navy);
+}
+@supports (transition-timing-function:linear(0,1)) {
+  :root { --spring:300ms linear(0,0.2459,0.5865,0.8227,0.9384,0.9813,0.9952,1); }
+}
+* { box-sizing:border-box; }
+  body { margin:0; background:var(--navy); font-size:17px; line-height:22px; }
+button { color:inherit; font:inherit; }
+button:focus-visible,a:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+.large-header { padding:8px 16px 0; }
+.compact-header {
+  position:fixed; inset:0 0 auto; z-index:5;
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  min-height:52px; padding:8px 16px;
+  background:rgba(20,26,46,.72);
+  backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid transparent;
+  opacity:0; visibility:hidden; pointer-events:none;
+  transition:opacity 150ms ease, visibility 150ms ease;
+}
+.compact-header.visible { opacity:1; visibility:visible; pointer-events:auto; border-bottom-color:var(--hair); }
+.compact-title { color:var(--mint); font-size:17px; line-height:22px; font-weight:600; letter-spacing:-.2px; }
+@media (prefers-reduced-transparency:reduce) {
+  .compact-header { background:var(--navy); backdrop-filter:none; }
+}
+.header-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+h1 { margin:0; color:var(--mint); font-size:34px; line-height:41px; font-weight:700; letter-spacing:-.4px; }
+.refresh {
+  min-height:32px; border:0; border-radius:999px; padding:4px 16px;
+  color:var(--on-pink); background:var(--pink); font-size:15px; line-height:20px; font-weight:600;
+  cursor:pointer; transition:transform 100ms ease-out;
+}
+.refresh[hidden] { display:none; }
+.refresh:active,.refresh.pressed,.row-button:active,.row-button.pressed,.tab:active,.tab.pressed,.sheet-close:active,.sheet-close.pressed,.sheet-back:active,.sheet-back.pressed,.open-link:active,.open-link.pressed { transform:scale(.97); }
+.status { margin:0; color:var(--text-2); font-size:13px; line-height:18px; }
+.source-alert { display:flex; align-items:flex-start; gap:8px; margin-top:8px; color:var(--text-2); font-size:13px; line-height:18px; }
+.source-alert[hidden] { display:none; }
+.source-alert svg,.need-icon { flex:none; width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:2; }
+.refresh-note { min-height:18px; margin:4px 0 0; color:var(--text-3); font-size:12px; line-height:16px; }
+.tabs-wrap { padding:12px 16px 0; }
+.tabs { position:relative; display:flex; min-height:32px; padding:2px; border-radius:999px; background:var(--navy-3); }
+.tab-thumb { position:absolute; z-index:0; inset:2px auto 2px 2px; width:calc((100% - 4px) / var(--tab-count,1)); border-radius:999px; background:var(--mint); transform:translateX(var(--tab-offset,0%)); transition:transform var(--spring); }
+.tab { position:relative; z-index:1; flex:1; min-width:0; min-height:28px; padding:4px 8px; border:0; border-radius:999px; background:transparent; color:var(--text-2); font-size:13px; line-height:18px; cursor:pointer; transition:transform 100ms ease-out; }
+.tab[aria-selected="true"] { color:var(--on-mint); font-weight:600; }
+main { padding:16px 16px 32px; }
+.column { min-width:0; }
+.hero-cell { padding:16px; border-radius:10px; background:var(--navy-2); }
+.hero-label { margin:0 0 8px; color:var(--text-3); font-size:13px; line-height:18px; }
+.hero-value { margin:0; color:var(--mint); font-size:56px; line-height:60px; font-weight:600; letter-spacing:-.02em; font-variant-numeric:normal; }
+.hero-value.empty { font-size:28px; line-height:34px; letter-spacing:-.3px; }
+.hero-lines { margin-top:8px; color:var(--text-2); font-size:15px; line-height:20px; }
+.hero-lines p { margin:0; }
+.hero-lines p+p { margin-top:4px; }
+.tiles { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:8px; }
+.tiles.four { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.tile { min-width:0; padding:12px; border-radius:10px; background:var(--navy-2); }
+.tile-label { margin:0 0 4px; color:var(--text-3); font-size:12px; line-height:16px; font-weight:500; letter-spacing:.2px; }
+.tile-value { margin:0; color:var(--mint); font-size:28px; line-height:32px; font-weight:600; letter-spacing:-.3px; overflow-wrap:anywhere; }
+.tile-caption { margin:4px 0 0; color:var(--text-3); font-size:12px; line-height:16px; }
+.section { margin-top:32px; }
+.section-heading { display:flex; align-items:center; gap:8px; margin:0 0 8px; color:var(--text-3); font-size:13px; line-height:18px; font-weight:400; }
+.section-heading.won-heading { margin-top:32px; }
+.needs-dot { width:6px; height:6px; border-radius:999px; background:var(--pink); }
+.group { overflow:hidden; border-radius:10px; background:var(--navy-2); }
+.row-button { display:flex; align-items:center; gap:12px; width:100%; min-height:44px; padding:8px 12px; border:0; background:transparent; color:var(--text); text-align:left; cursor:pointer; transition:transform 100ms ease-out; }
+.row-button+.row-button,.group>div+.row-button { border-top:1px solid var(--hair); }
+.row-main { display:block; flex:1; min-width:0; }
+.row-title { display:block; font-size:17px; line-height:22px; }
+.row-detail { display:block; margin-top:4px; color:var(--text-2); font-size:13px; line-height:18px; }
+.row-value { flex:none; color:var(--text); font-size:15px; line-height:20px; font-variant-numeric:tabular-nums; }
+.chevron { flex:none; color:var(--text-3); font-size:20px; line-height:20px; }
+.need-icon { width:16px; height:16px; }
+.empty-row { min-height:44px; padding:12px; color:var(--text-2); font-size:15px; line-height:20px; }
+.lead-block { padding:12px; border-radius:10px; background:var(--navy-2); }
+.lead-block+.lead-block { margin-top:8px; }
+.lead-top { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+.lead-name { margin:0; font-size:17px; line-height:22px; font-weight:600; letter-spacing:-.2px; }
+.lead-active { color:var(--text-2); font-size:13px; line-height:18px; font-variant-numeric:tabular-nums; }
+.lead-bar { display:flex; gap:2px; height:8px; margin-top:12px; overflow:hidden; border-radius:4px; }
+.lead-part { min-width:0; border-radius:4px; }
+.lead-counts { margin:8px 0 0; color:var(--text-2); font-size:13px; line-height:18px; }
+.lead-quiet { margin:4px 0 0; color:var(--text-3); font-size:12px; line-height:16px; }
+.footer-copy { display:grid; gap:8px; padding:12px; border-radius:10px; background:var(--navy-2); color:var(--text-3); font-size:13px; line-height:18px; }
+.footer-copy p { margin:0; }
+.footer-copy details { min-width:0; }
+.footer-copy summary { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:44px; color:var(--text-3); font-size:13px; line-height:18px; cursor:pointer; list-style:none; }
+.footer-copy summary::-webkit-details-marker { display:none; }
+.footer-copy summary::marker { content:""; }
+.footer-copy summary::after { content:""; flex:none; width:8px; height:8px; margin-right:4px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(45deg); }
+.footer-copy details[open] summary::after { transform:rotate(225deg); }
+.footer-details-body { display:grid; gap:4px; padding:0 0 8px; }
+dialog {
+  position:fixed; inset:auto 0 0; width:100%; max-width:none; max-height:calc(100% - 32px);
+  margin:0; padding:16px; overflow:auto; border:0; border-radius:14px 14px 0 0;
+  color:var(--text); background:var(--navy-2); box-shadow:0 -8px 32px rgba(0,0,0,.35);
+  transform:translateY(100%); opacity:1; transition:transform var(--spring);
+}
+dialog.visible { transform:translateY(0); }
+dialog.closing { transform:translateY(100%); }
+dialog::backdrop { background:rgba(8,11,20,.6); }
+.sheet-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.grabber { width:36px; height:5px; margin:0 auto 16px; border-radius:999px; background:var(--navy-3); }
+.sheet-title { flex:1; min-width:0; margin:0; text-align:center; font-size:17px; line-height:22px; font-weight:600; letter-spacing:-.2px; }
+.sheet-close,.sheet-back { min-width:44px; min-height:44px; padding:8px; border:0; border-radius:999px; background:transparent; color:var(--text-2); cursor:pointer; transition:transform 100ms ease-out; }
+.sheet-back { color:var(--text-2); font-size:15px; }
+.sheet-rows { margin-top:12px; border-radius:10px; overflow:hidden; background:var(--navy); }
+.sheet-row { display:grid; grid-template-columns:minmax(0,1fr) 2fr; gap:12px; min-height:44px; padding:12px; border-bottom:1px solid var(--hair); font-size:15px; line-height:20px; }
+.sheet-row:last-child { border-bottom:0; }
+.sheet-key { color:var(--text-3); }
+.sheet-value { overflow-wrap:anywhere; }
+.sheet-list { margin-top:12px; }
+.open-link { display:flex; align-items:center; justify-content:center; min-height:44px; margin-top:16px; padding:8px 16px; border-radius:999px; background:var(--pink); color:var(--on-pink); text-decoration:none; font-size:15px; line-height:20px; font-weight:600; transition:transform 100ms ease-out; }
+@media (min-width:900px) {
+  .large-header { padding-right:24px; padding-left:24px; }
+  .compact-header { padding-right:24px; padding-left:24px; }
+  .tabs-wrap { padding-right:24px; padding-left:24px; }
+  main { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; padding-right:24px; padding-left:24px; }
+  .tiles.four { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+@media (min-width:700px) {
+  dialog { inset:50% auto auto 50%; width:calc(100% - 48px); max-width:480px; border-radius:14px; transform:translate(-50%,calc(-50% + 16px)); }
+  dialog.visible { transform:translate(-50%,-50%); }
+  dialog.closing { transform:translate(-50%,calc(-50% + 16px)); }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto !important; animation-duration:150ms !important; transition-duration:150ms !important; }
+  .refresh:active,.refresh.pressed,.row-button:active,.row-button.pressed,.tab:active,.tab.pressed,.sheet-close:active,.sheet-close.pressed,.sheet-back:active,.sheet-back.pressed,.open-link:active,.open-link.pressed { transform:none; opacity:.82; }
+  .tab-thumb { transform:translateX(var(--tab-offset,0%)); transition:opacity 150ms ease; }
+  dialog,dialog.visible,dialog.closing { transform:none; opacity:0; transition:opacity 150ms ease; }
+  dialog.visible { opacity:1; }
+}
+</style>
+</head>
+<body>
+<header class="large-header" id="large-header">
+  <div class="header-top">
+    <h1 id="large-title">Pulse</h1>
+    <button class="refresh" type="button" hidden>Refresh</button>
+  </div>
+  <p class="status" id="status"></p>
+  <div class="source-alert" id="source-alert" hidden>
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 13H1.75L8 1.75Z"></path><path d="M8 5.2v3.9M8 11.2v.2"></path></svg>
+    <span id="source-alert-text"></span>
+  </div>
+  <p class="refresh-note" id="refresh-note" aria-live="polite"></p>
+</header>
+<header class="compact-header" id="compact-header" aria-label="Pulse quick actions">
+  <span class="compact-title">Pulse</span>
+  <button class="refresh" type="button" hidden>Refresh</button>
+</header>
+<nav class="tabs-wrap" aria-label="Business view">
+  <div class="tabs" id="tabs" role="tablist" aria-label="Businesses"></div>
+</nav>
+<main>
+  <div class="column" id="left-column">
+    <section class="hero-cell" aria-labelledby="hero-label">
+      <p class="hero-label" id="hero-label">Outstanding income</p>
+      <p class="hero-value" id="hero-value"></p>
+      <div class="hero-lines" id="hero-lines"></div>
+    </section>
+    <section class="tiles" id="tiles" aria-label="Key numbers"></section>
+    <section class="section" id="needs-section"></section>
+    <section class="section" id="cases-section"></section>
+  </div>
+  <div class="column" id="right-column">
+    <section class="section" id="leads-section"></section>
+    <footer class="section" id="footer-section"></footer>
+  </div>
+</main>
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <div class="grabber" aria-hidden="true"></div>
+  <div id="sheet-content"></div>
+</dialog>
+<noscript><p>/*PULSE_NOSCRIPT*/</p></noscript>
+<script id="pulse-data" type="application/json">/*PULSE_DATA*/</script>
+<script>
+(function () {
+  "use strict";
+  const payload = JSON.parse(document.getElementById("pulse-data").textContent);
+  const pulse = payload.pulse || {};
+  const local = payload.local || {};
+  const who = local.who || {};
+  const businesses = Array.isArray(pulse.businesses) ? pulse.businesses : [];
+  const counted = businesses.filter(function (row) { return row.counted; });
+  const allBusinessIds = new Set(counted.map(function (row) { return row.id; }));
+  const cases = Array.isArray(pulse.cases) ? pulse.cases : [];
+  const leads = Array.isArray(pulse.leads) ? pulse.leads : [];
+  const sources = Array.isArray(pulse.sources) ? pulse.sources : [];
+  const totals = pulse.totals || {};
+  const tabsNode = document.getElementById("tabs");
+  const thumb = document.createElement("span");
+  const tabRows = [{ id:"all", name:"All" }].concat(counted.map(function (row) { return { id:row.id, name:row.name }; }));
+  let activeId = "all";
+  let previousFocus = null;
+  let closeTimer = 0;
+  let thumbTimer = 0;
+  let lastTabIndex = 0;
+  const dialog = document.getElementById("sheet");
+  const sheetContent = document.getElementById("sheet-content");
+  let sheetBody = null;
+
+  function node(tag, className, text) {
+    const item = document.createElement(tag);
+    if (className) item.className = className;
+    if (text !== undefined && text !== null) item.textContent = String(text);
+    return item;
+  }
+  function clear(element) {
+    while (element.firstChild) element.removeChild(element.firstChild);
+  }
+  function count(value) {
+    return Number.isFinite(Number(value)) ? String(Math.trunc(Number(value))) : "0";
+  }
+  function money(value) {
+    if (value === null || value === undefined || value === "" || typeof value === "boolean") return null;
+    const number = Number(value);
+    if (!Number.isFinite(number)) return null;
+    return "S$" + Math.round(number).toLocaleString("en-SG", { maximumFractionDigits:0 });
+  }
+  function dateLong(value) {
+    if (!value) return null;
+    const date = new Date(value + (String(value).length === 10 ? "T00:00:00" : ""));
+    if (!Number.isFinite(date.getTime())) return null;
+    return new Intl.DateTimeFormat("en-SG", { timeZone:pulse.tz || "Asia/Singapore", day:"numeric", month:"short", year:"numeric" }).format(date);
+  }
+  function dateShort(value) {
+    if (!value) return null;
+    const date = new Date(value + (String(value).length === 10 ? "T00:00:00" : ""));
+    if (!Number.isFinite(date.getTime())) return null;
+    return new Intl.DateTimeFormat("en-SG", { timeZone:pulse.tz || "Asia/Singapore", day:"numeric", month:"short" }).format(date);
+  }
+  function sentence(value) {
+    const text = String(value || "");
+    if (!text) return "Unknown";
+    const lower = text.toLocaleLowerCase("en-SG");
+    return lower.charAt(0).toLocaleUpperCase("en-SG") + lower.slice(1);
+  }
+  function countPhrase(value, singular, plural) {
+    return count(value) + " " + (Number(value) === 1 ? singular : plural);
+  }
+  function currentBusinessIds() {
+    return activeId === "all" ? allBusinessIds : new Set([activeId]);
+  }
+  function currentTotals() {
+    return totals[activeId] || totals.all || {};
+  }
+  function scopedCases() {
+    const ids = currentBusinessIds();
+    return cases.filter(function (row) { return ids.has(row.business); });
+  }
+  function scopedLeads() {
+    const ids = currentBusinessIds();
+    return leads.filter(function (row) { return ids.has(row.business); });
+  }
+  function makeSectionTitle(parent, title, needsDot) {
+    clear(parent);
+    const heading = node("h2", "section-heading", title);
+    if (needsDot) heading.appendChild(node("span", "needs-dot"));
+    parent.appendChild(heading);
+    return heading;
+  }
+  function makeAlertIcon() {
+    const svg = document.createElementNS("http:" + "/" + "/www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 16 16");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("class", "need-icon");
+    const outer = document.createElementNS("http:" + "/" + "/www.w3.org/2000/svg", "path");
+    outer.setAttribute("d", "M8 1.75 14.25 13H1.75L8 1.75Z");
+    const inner = document.createElementNS("http:" + "/" + "/www.w3.org/2000/svg", "path");
+    inner.setAttribute("d", "M8 5.2v3.9M8 11.2v.2");
+    svg.appendChild(outer);
+    svg.appendChild(inner);
+    return svg;
+  }
+  function hookPress(element) {
+    element.addEventListener("pointerdown", function () { element.classList.add("pressed"); });
+    ["pointerup","pointercancel","pointerleave","blur"].forEach(function (name) {
+      element.addEventListener(name, function () { element.classList.remove("pressed"); });
+    });
+  }
+  function buildTabs() {
+    clear(tabsNode);
+    tabsNode.style.setProperty("--tab-count", String(tabRows.length));
+    thumb.className = "tab-thumb";
+    thumb.setAttribute("aria-hidden", "true");
+    tabsNode.appendChild(thumb);
+    tabRows.forEach(function (row, index) {
+      const button = node("button", "tab", row.name);
+      button.type = "button";
+      button.id = "tab-" + row.id;
+      button.setAttribute("role", "tab");
+      button.setAttribute("aria-controls", "left-column");
+      button.dataset.index = String(index);
+      hookPress(button);
+      button.addEventListener("click", function () { selectTab(row.id, true); });
+      button.addEventListener("keydown", function (event) {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        const step = event.key === "ArrowRight" ? 1 : -1;
+        const next = (index + step + tabRows.length) % tabRows.length;
+        tabsNode.querySelectorAll('[role="tab"]')[next].focus();
+        selectTab(tabRows[next].id, true);
+      });
+      tabsNode.appendChild(button);
+    });
+  }
+  function selectTab(id, remember) {
+    activeId = tabRows.some(function (row) { return row.id === id; }) ? id : "all";
+    const index = tabRows.findIndex(function (row) { return row.id === activeId; });
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.clearTimeout(thumbTimer);
+    if (remember && reduced && index !== lastTabIndex) {
+      thumb.style.opacity = "0";
+      thumbTimer = window.setTimeout(function () {
+        tabsNode.style.setProperty("--tab-offset", (index * 100) + "%");
+        thumb.style.opacity = "1";
+      }, 150);
+    } else {
+      tabsNode.style.setProperty("--tab-offset", (index * 100) + "%");
+      thumb.style.opacity = "1";
+    }
+    lastTabIndex = index;
+    tabsNode.querySelectorAll('[role="tab"]').forEach(function (button, buttonIndex) {
+      const selected = buttonIndex === index;
+      button.setAttribute("aria-selected", selected ? "true" : "false");
+      button.tabIndex = selected ? 0 : -1;
+    });
+    if (remember) {
+      try { sessionStorage.setItem("pulse-tab", activeId); } catch (error) {}
+    }
+    renderView();
+  }
+  function renderStatus() {
+    const date = new Date(pulse.at);
+    const zone = pulse.tz || "Asia/Singapore";
+    const timeText = new Intl.DateTimeFormat("en-SG", { timeZone:zone, hour:"2-digit", minute:"2-digit", hourCycle:"h23" }).format(date);
+    const dateParts = new Intl.DateTimeFormat("en-CA", { timeZone:zone, year:"numeric", month:"2-digit", day:"2-digit" }).format(date);
+    const today = new Intl.DateTimeFormat("en-CA", { timeZone:zone, year:"numeric", month:"2-digit", day:"2-digit" }).format(new Date());
+    const status = document.getElementById("status");
+    status.textContent = "Updated " + timeText + (dateParts !== today ? ", " + dateLong(pulse.at) : "") + " from ClickUp and Airtable";
+    const failed = sources.filter(function (row) { return row.ok === false || row.stale === true; });
+    const alert = document.getElementById("source-alert");
+    if (failed.length) {
+      const item = failed[0];
+      let text = (item.name || "A source") + " didn't load.";
+      if (item.stale && item.age_s !== null && item.age_s !== undefined) {
+        const hours = Math.max(1, Math.round(Number(item.age_s) / 3600));
+        text += " Showing last good data from " + countPhrase(hours, "hour", "hours") + " ago.";
+      }
+      document.getElementById("source-alert-text").textContent = text;
+      alert.hidden = false;
+    } else alert.hidden = true;
+    document.querySelectorAll(".refresh").forEach(function (refresh) {
+      refresh.hidden = window.location.protocol !== "http:";
+    });
+  }
+  function makeTile(parent, label, value, caption) {
+    const item = node("div", "tile");
+    item.appendChild(node("p", "tile-label", label));
+    item.appendChild(node("p", "tile-value", value));
+    if (caption) item.appendChild(node("p", "tile-caption", caption));
+    parent.appendChild(item);
+  }
+  function renderHeroAndTiles() {
+    const data = currentTotals();
+    const hero = document.getElementById("hero-value");
+    const lines = document.getElementById("hero-lines");
+    clear(lines);
+    const outstanding = money(data.income_outstanding);
+    const hasMoneyFields = data.money_fields === true;
+    if (!hasMoneyFields || outstanding === null) {
+      hero.className = "hero-value empty";
+      hero.textContent = "Not recorded yet";
+      lines.appendChild(node("p", "", hasMoneyFields
+        ? "Income filled on " + count((data.income_coverage || [0,0])[0]) + " of " + countPhrase((data.income_coverage || [0,0])[1], "open case", "open cases")
+        : "Income isn't set up in ClickUp yet"));
+    } else {
+      hero.className = "hero-value";
+      hero.textContent = outstanding;
+      const submitted = money(data.income_submitted);
+      const won = money(data.income_won_unpaid);
+      const parts = [];
+      if (submitted !== null) parts.push(submitted + " submitted");
+      if (won !== null) parts.push(won + " won and unpaid");
+      if (parts.length) lines.appendChild(node("p", "", parts.join(", ")));
+      const pipeline = money(data.income_pipeline);
+      if (pipeline !== null) lines.appendChild(node("p", "", pipeline + " in pipeline"));
+    }
+    const unknown = money(data.income_status_unknown);
+    if (unknown !== null) lines.appendChild(node("p", "", unknown + " won with no payment status"));
+    const tiles = document.getElementById("tiles");
+    clear(tiles);
+    const isBusiness = activeId !== "all";
+    tiles.className = "tiles" + (isBusiness ? " four" : "");
+    makeTile(tiles, "Pending cases", count((data.cases_open || 0) + (data.cases_submitted || 0)));
+    makeTile(tiles, "Leads to contact", count(data.leads_to_contact));
+    makeTile(tiles, "To review", count(data.leads_to_review));
+    if (isBusiness) {
+      const size = money(data.case_size_total);
+      const coverage = data.case_size_coverage || [0,0];
+      if (size !== null || hasMoneyFields) {
+        makeTile(tiles, "Case size", size === null ? "Not recorded" : size,
+          size === null ? "" : count(coverage[0]) + " of " + countPhrase(coverage[1], "case", "cases") + " sized");
+      }
+    }
+  }
+  function needsForView() {
+    return activeId === "all" && Array.isArray(pulse.needs) ? pulse.needs : [];
+  }
+  function needText(need) {
+    const phrases = {
+      source_failed:["source didn't load","sources didn't load"],
+      unmapped:["record has a status Pulse doesn't know","records have a status Pulse doesn't know"],
+      overdue:["case is past its due date","cases are past their due date"],
+      no_due:["open case has no due date","open cases have no due date"],
+      no_income:["open case has no income recorded","open cases have no income recorded"],
+      income_status_unmapped:["case has a payment status Pulse doesn't know","cases have a payment status Pulse doesn't know"]
+    };
+    if (need.code === "income_not_set_up") return "Income isn't recorded on any case yet";
+    const forms = phrases[need.code] || ["record needs attention","records need attention"];
+    return countPhrase(need.n, forms[0], forms[1]);
+  }
+  function renderNeeds() {
+    const parent = document.getElementById("needs-section");
+    const needs = needsForView().slice(0,5);
+    makeSectionTitle(parent, "Needs you", needs.length > 0);
+    if (!needs.length) { parent.hidden = true; return; }
+    parent.hidden = false;
+    const group = node("div", "group");
+    needs.forEach(function (need) {
+      const button = node("button", "row-button");
+      button.type = "button";
+      button.appendChild(makeAlertIcon());
+      const main = node("span", "row-main");
+      main.appendChild(node("span", "row-title", needText(need)));
+      button.appendChild(main);
+      button.appendChild(node("span", "row-value", count(need.n)));
+      button.appendChild(node("span", "chevron", "›"));
+      hookPress(button);
+      button.addEventListener("click", function () { showNeed(need, button); });
+      group.appendChild(button);
+    });
+    parent.appendChild(group);
+  }
+  function titleFor(record) {
+    return who[record.id] || record.id || "Unknown";
+  }
+  function caseDetail(record) {
+    const stage = record.stage ? sentence(record.stage).toLocaleLowerCase("en-SG") : "unknown";
+    const age = record.age_d === null || record.age_d === undefined ? "updated date unknown" : countPhrase(record.age_d, "day", "days") + " ago";
+    const pieces = [record.type || "Case", stage, age];
+    if (record.overdue) pieces.push("overdue");
+    else if (record.due) pieces.push("due " + dateShort(record.due));
+    return pieces.join(", ");
+  }
+  function bucketWords(bucket) {
+    const values = { open:"Open", submitted:"Submitted", closed_won:"Won, not paid", closed_lost:"Lost", unmapped:"Unmapped", retainer:"Retainer", servicing:"Servicing" };
+    return values[bucket] || sentence(bucket);
+  }
+  function safeUrl(value) {
+    if (typeof value !== "string") return null;
+    try {
+      const url = new URL(value);
+      if (url.protocol !== "https:") return null;
+      if (url.hostname !== "app.clickup.com" && url.hostname !== "airtable.com") return null;
+      return url.href;
+    } catch (error) { return null; }
+  }
+  function appendDetailRows(container, pairs) {
+    const rows = node("div", "sheet-rows");
+    pairs.forEach(function (pair) {
+      const row = node("div", "sheet-row");
+      row.appendChild(node("span", "sheet-key", pair[0]));
+      row.appendChild(node("span", "sheet-value", pair[1] === null || pair[1] === undefined ? "Not recorded" : pair[1]));
+      rows.appendChild(row);
+    });
+    container.appendChild(rows);
+  }
+  function openSheet(trigger) {
+    if (!dialog.open) {
+      previousFocus = trigger || document.activeElement;
+      dialog.showModal();
+    }
+    dialog.classList.remove("closing");
+    window.requestAnimationFrame(function () { dialog.classList.add("visible"); });
+    const close = dialog.querySelector(".sheet-close");
+    if (close) close.focus();
+  }
+  function closeSheet() {
+    if (!dialog.open || dialog.classList.contains("closing")) return;
+    dialog.classList.remove("visible");
+    dialog.classList.add("closing");
+    window.clearTimeout(closeTimer);
+    closeTimer = window.setTimeout(finishSheetClose, 400);
+  }
+  function finishSheetClose() {
+    window.clearTimeout(closeTimer);
+    closeTimer = 0;
+    if (dialog.open) dialog.close();
+    dialog.classList.remove("closing", "visible");
+  }
+  function sheetFrame(title, trigger, back) {
+    clear(sheetContent);
+    const top = node("div", "sheet-top");
+    if (back) {
+      const backButton = node("button", "sheet-back", "Back");
+      backButton.type = "button";
+      hookPress(backButton);
+      backButton.addEventListener("click", back);
+      top.appendChild(backButton);
+    } else top.appendChild(node("span", ""));
+    const heading = node("h2", "sheet-title", title);
+    heading.id = "sheet-title";
+    top.appendChild(heading);
+    const close = node("button", "sheet-close", "Close");
+    close.type = "button";
+    close.setAttribute("aria-label", "Close sheet");
+    hookPress(close);
+    close.addEventListener("click", closeSheet);
+    top.appendChild(close);
+    sheetContent.appendChild(top);
+    sheetBody = node("div", "sheet-body");
+    sheetContent.appendChild(sheetBody);
+    openSheet(trigger);
+  }
+  function showCase(record, trigger, back) {
+    const business = businesses.find(function (row) { return row.id === record.business; });
+    sheetFrame(titleFor(record), trigger, back);
+    appendDetailRows(sheetBody, [
+      ["Business", business ? business.name : "Unknown"],
+      ["Type", record.type || "Unknown"],
+      ["Stage", sentence(record.stage)],
+      ["Bucket", bucketWords(record.bucket)],
+      ["Updated", record.age_d === null || record.age_d === undefined ? "Unknown" : count(record.age_d) + " days ago"],
+      ["Due date", dateLong(record.due)],
+      ["Case size", money(record.size)],
+      ["Income", money(record.income)],
+      ["Income status", record.income_status === "unmapped" ? "Unknown option" : (record.income_status ? sentence(record.income_status) : null)]
+    ]);
+    const url = safeUrl(record.url);
+    if (url) {
+      const link = node("a", "open-link", url.indexOf("airtable.com") >= 0 ? "Open in Airtable" : "Open in ClickUp");
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      sheetBody.appendChild(link);
+    }
+  }
+  function showNeed(need, trigger) {
+    const ids = Array.isArray(need.ids) ? need.ids : [];
+    const records = cases.filter(function (row) { return ids.indexOf(row.id) >= 0; });
+    const sourceIds = sources.filter(function (row) { return currentBusinessIds().has(row.business) && row.unmapped_n; }).map(function (row) { return row.id; });
+    sheetFrame("Needs you", trigger);
+    sheetBody.appendChild(node("p", "row-detail", needText(need)));
+    const list = node("div", "group sheet-list");
+    if (need.code === "unmapped") {
+      const unmapped = local.unmapped || {};
+      const raw = [];
+      sourceIds.forEach(function (sourceId) {
+        (unmapped[sourceId] || []).forEach(function (status) {
+          if (raw.indexOf(status) < 0) raw.push(status);
+        });
+      });
+      if (raw.length) {
+        const rawRow = node("div", "empty-row");
+        rawRow.textContent = "Raw statuses: " + raw.join(", ");
+        list.appendChild(rawRow);
+      }
+    }
+    records.forEach(function (record) {
+      list.appendChild(caseRow(record, function (row, rowButton) {
+        showCase(row, rowButton, function () { showNeed(need, trigger); });
+      }));
+    });
+    if (!records.length && need.code === "source_failed") {
+      sources.filter(function (row) { return currentBusinessIds().has(row.business) && row.ok === false; }).forEach(function (source) {
+        list.appendChild(node("div", "empty-row", source.name + " didn't load"));
+      });
+    }
+    if (!list.childNodes.length) list.appendChild(node("div", "empty-row", "No matching records are listed."));
+    sheetBody.appendChild(list);
+  }
+  function renderCases() {
+    const parent = document.getElementById("cases-section");
+    makeSectionTitle(parent, "Pending cases", false);
+    const selected = scopedCases();
+    const won = selected.filter(function (row) { return row.bucket === "closed_won" && row.income_status === "pending"; });
+    const pending = selected.filter(function (row) { return !(row.bucket === "closed_won" && row.income_status === "pending"); });
+    const order = { submitted:0, open:1, unmapped:2 };
+    pending.sort(function (a,b) { return (order[a.bucket] === undefined ? 3 : order[a.bucket]) - (order[b.bucket] === undefined ? 3 : order[b.bucket]); });
+    const group = node("div", "group");
+    if (!pending.length && !won.length) group.appendChild(node("div", "empty-row", "No pending cases in this view."));
+    pending.forEach(function (record) { group.appendChild(caseRow(record)); });
+    parent.appendChild(group);
+    if (won.length) {
+      parent.appendChild(node("h3", "section-heading won-heading", "Won, not paid"));
+      const wonGroup = node("div", "group");
+      won.forEach(function (record) { wonGroup.appendChild(caseRow(record)); });
+      parent.appendChild(wonGroup);
+    }
+  }
+  function caseRow(record, onOpen) {
+    const button = node("button", "row-button");
+    button.type = "button";
+    const main = node("span", "row-main");
+    main.appendChild(node("span", "row-title", titleFor(record)));
+    main.appendChild(node("span", "row-detail", caseDetail(record)));
+    button.appendChild(main);
+    button.appendChild(node("span", "row-value", money(record.income) || "–"));
+    button.appendChild(node("span", "chevron", "›"));
+    hookPress(button);
+    button.addEventListener("click", function () {
+      if (onOpen) onOpen(record, button);
+      else showCase(record, button);
+    });
+    return button;
+  }
+  function businessTotals(business) {
+    return totals[business.id] || {};
+  }
+  function renderLeads() {
+    const parent = document.getElementById("leads-section");
+    makeSectionTitle(parent, "Leads", false);
+    const groups = node("div", "");
+    const displayBusinesses = activeId === "all" ? counted : counted.filter(function (row) { return row.id === activeId; });
+    displayBusinesses.forEach(function (business) {
+      const t = businessTotals(business);
+      const n = {
+        outstanding:Number(t.leads_outstanding || 0),
+        contacted:Number(t.leads_contacted || 0),
+        potential:Number(t.leads_potential || 0),
+        dead:Number(t.leads_dead || 0),
+        toContact:Number(t.leads_to_contact || 0),
+        toReview:Number(t.leads_to_review || 0),
+        dormant:Number(t.leads_dormant || 0),
+        stale:Number(t.leads_stale || 0),
+        converted:Number(t.leads_converted || 0)
+      };
+      const active = n.outstanding + n.contacted + n.potential;
+      const barTotal = n.outstanding + n.contacted + n.potential + n.dead;
+      const all = barTotal + n.toReview + n.dormant + n.converted;
+      const block = node("div", "lead-block");
+      const top = node("div", "lead-top");
+      top.appendChild(node("h3", "lead-name", business.name));
+      top.appendChild(node("span", "lead-active", count(active) + " active"));
+      block.appendChild(top);
+      if (!all) {
+        block.appendChild(node("p", "lead-counts", "No lead source yet"));
+      } else {
+        if (barTotal) {
+          const bar = node("div", "lead-bar");
+          bar.setAttribute("role", "img");
+          bar.setAttribute("aria-label", "Outstanding " + count(n.outstanding) + ", contacted " + count(n.contacted) + ", potential " + count(n.potential) + ", dead " + count(n.dead));
+          [["outstanding",n.outstanding,"var(--lead-1)"],["contacted",n.contacted,"var(--lead-2)"],["potential",n.potential,"var(--lead-3)"],["dead",n.dead,"var(--dead)"]].forEach(function (part) {
+            if (!part[1]) return;
+            const segment = node("span", "lead-part");
+            segment.style.flexGrow = String(part[1]);
+            segment.style.backgroundColor = part[2];
+            bar.appendChild(segment);
+          });
+          block.appendChild(bar);
+          const leadParts = [];
+          if (n.toContact) leadParts.push(countPhrase(n.toContact, "to contact", "to contact"));
+          if (n.contacted) leadParts.push(countPhrase(n.contacted, "contacted", "contacted"));
+          if (n.potential) leadParts.push(countPhrase(n.potential, "potential", "potential"));
+          if (n.dead) leadParts.push(countPhrase(n.dead, "dead", "dead"));
+          if (leadParts.length) block.appendChild(node("p", "lead-counts", leadParts.join(", ")));
+        } else if (n.toReview) {
+          block.appendChild(node("p", "lead-counts", countPhrase(n.toReview, "to review", "to review") + ", none approved to contact yet"));
+        }
+        const quiet = [];
+        if (n.toReview && barTotal) quiet.push(countPhrase(n.toReview, "to review", "to review"));
+        if (n.dormant) quiet.push(countPhrase(n.dormant, "dormant", "dormant"));
+        if (n.stale) quiet.push(countPhrase(n.stale, "stale", "stale"));
+        if (quiet.length) block.appendChild(node("p", "lead-quiet", quiet.join(", ")));
+      }
+      groups.appendChild(block);
+    });
+    parent.appendChild(groups);
+  }
+  function excludedText(code) {
+    const map = {
+      servicing_lists:"Servicing lists, which aren't new revenue",
+      legacy_gi_cases:"The old GI Cases list",
+      client_work_lists:"Client Work task lists, which duplicate cases",
+      airtable_opportunities:"The two Airtable Opportunities tables, a July import",
+      lead_bases_without_status:"Lead bases without a usable status",
+      meta_jotform_brevo_ticktick_calendar:"Meta lead forms, Jotform, Brevo, TickTick and Calendar"
+    };
+    return map[code] || sentence(String(code).replace(/_/g," "));
+  }
+  function unknownText(code) {
+    const map = {
+      meetings_calendar_revoked:"Meetings: unknown, Calendar access is revoked",
+      conversations_no_source:"Conversations: no source yet"
+    };
+    return map[code] || sentence(String(code).replace(/_/g," "));
+  }
+  function renderFooter() {
+    const parent = document.getElementById("footer-section");
+    makeSectionTitle(parent, "How these numbers work", false);
+    const content = node("div", "footer-copy");
+    content.appendChild(node("p", "", "Pending means open plus submitted. Outstanding means submitted plus won and unpaid. Unknown values are never counted as zero. Leads to contact excludes to-review and stale."));
+    const fullCount = sources.filter(function (source) { return source.ok && source.complete; }).length;
+    const partialCount = sources.length - fullCount;
+    const sourcesSummary = node("details", "footer-details");
+    const sourceSummary = fullCount === sources.length
+      ? "All " + countPhrase(sources.length, "source", "sources") + " read fully."
+      : count(fullCount) + " of " + countPhrase(sources.length, "source", "sources") + " read fully; " + countPhrase(partialCount, "partly read", "partly read") + ".";
+    sourcesSummary.appendChild(node("summary", "", sourceSummary));
+    const sourceBody = node("div", "footer-details-body");
+    sources.forEach(function (source) {
+      const state = source.ok ? (source.complete ? "read fully" : "partly read") : "didn't load";
+      sourceBody.appendChild(node("p", "", source.name + ": " + state + ", " + countPhrase(source.n, "record", "records") + "."));
+    });
+    sourcesSummary.appendChild(sourceBody);
+    content.appendChild(sourcesSummary);
+    businesses.filter(function (business) { return !business.counted; }).forEach(function (business) {
+      const t = totals[business.id] || {};
+      const pending = Number(t.cases_open || 0) + Number(t.cases_submitted || 0);
+      const note = business.note_code === "gi_exited"
+        ? "Not counted: your notes say you exited general insurance. Switch it on in config."
+        : "Not counted in the main view.";
+      content.appendChild(node("p", "", "Held apart: " + business.name + " has " + countPhrase(pending, "pending case", "pending cases") + ". " + note));
+    });
+    (pulse.legacy || []).forEach(function (row) {
+      const touched = dateLong(row.last_touched) || "not recorded";
+      content.appendChild(node("p", "", "Legacy insurance leads: " + countPhrase(row.n_total, "record", "records") + ", last touched " + touched + ", " + countPhrase(row.n_counted, "record counted", "records counted") + "."));
+    });
+    const excluded = pulse.excluded || [];
+    if (excluded.length) {
+      const excludedDetails = node("details", "footer-details");
+      excludedDetails.appendChild(node("summary", "", "Not counted (" + count(excluded.length) + ")"));
+      const excludedBody = node("div", "footer-details-body");
+      excluded.forEach(function (code) { excludedBody.appendChild(node("p", "", excludedText(code) + ".")); });
+      excludedDetails.appendChild(excludedBody);
+      content.appendChild(excludedDetails);
+    }
+    (pulse.unknowns || []).forEach(function (code) { content.appendChild(node("p", "", unknownText(code) + ".")); });
+    parent.appendChild(content);
+  }
+  function renderView() {
+    renderHeroAndTiles();
+    renderNeeds();
+    renderCases();
+    renderLeads();
+    renderFooter();
+  }
+  function initRefresh() {
+    document.querySelectorAll(".refresh").forEach(function (button) {
+      button.addEventListener("click", function () {
+        button.disabled = true;
+        button.textContent = "Refreshing";
+        document.getElementById("refresh-note").textContent = "";
+        fetch("/refresh", { method:"POST", headers:{ "X-Pulse":"1" } })
+          .then(function (response) {
+            return response.json().then(function (body) {
+              if (!response.ok || !body.ok) throw new Error(body.code || "refresh_failed");
+              window.location.reload();
+            });
+          })
+          .catch(function () {
+            button.disabled = false;
+            button.textContent = "Refresh";
+            document.getElementById("refresh-note").textContent = "Refresh failed. Try again.";
+          });
+      });
+      hookPress(button);
+    });
+  }
+  dialog.addEventListener("cancel", function (event) { event.preventDefault(); closeSheet(); });
+  dialog.addEventListener("click", function (event) { if (event.target === dialog) closeSheet(); });
+  dialog.addEventListener("transitionend", function (event) {
+    if (event.target === dialog && dialog.classList.contains("closing") && (event.propertyName === "transform" || event.propertyName === "opacity")) finishSheetClose();
+  });
+  dialog.addEventListener("close", function () {
+    window.clearTimeout(closeTimer);
+    closeTimer = 0;
+    dialog.classList.remove("closing", "visible");
+    if (previousFocus && previousFocus.isConnected) previousFocus.focus();
+  });
+  const compactHeader = document.getElementById("compact-header");
+  const titleObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) { compactHeader.classList.toggle("visible", !entry.isIntersecting); });
+  }, { threshold:0 });
+  titleObserver.observe(document.getElementById("large-title"));
+  buildTabs();
+  renderStatus();
+  initRefresh();
+  try {
+    const remembered = sessionStorage.getItem("pulse-tab");
+    if (remembered) activeId = remembered;
+  } catch (error) {}
+  selectTab(activeId, false);
+})();
+</script>
+</body>
+</html>
