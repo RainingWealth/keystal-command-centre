@@ -1,0 +1,1403 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "totalFrames": 1573,
+ "coverFrame": 168,
+ "partial": false,
+ "speed": 1.25,
+ "minSeconds": 40,
+ "maxSeconds": 60,
+ "scenes": [
+  {
+   "id": "s1",
+   "name": "Hook",
+   "label": "THE QUESTION",
+   "accent": "orange",
+   "mood": "tense",
+   "start": 0,
+   "duration": 198,
+   "voStart": 6,
+   "voFrames": 172,
+   "voEnd": 178,
+   "voFile": "audio/vo/s1.wav",
+   "words": [
+    {
+     "i": 0,
+     "text": "You",
+     "spoken": "You",
+     "startFrame": 6,
+     "endFrame": 9,
+     "emphasis": false
+    },
+    {
+     "i": 1,
+     "text": "built",
+     "spoken": "built",
+     "startFrame": 10,
+     "endFrame": 17,
+     "emphasis": false
+    },
+    {
+     "i": 2,
+     "text": "this",
+     "spoken": "this",
+     "startFrame": 18,
+     "endFrame": 24,
+     "emphasis": false
+    },
+    {
+     "i": 3,
+     "text": "business",
+     "spoken": "business",
+     "startFrame": 24,
+     "endFrame": 37,
+     "emphasis": false
+    },
+    {
+     "i": 4,
+     "text": "with",
+     "spoken": "with",
+     "startFrame": 37,
+     "endFrame": 42,
+     "emphasis": false
+    },
+    {
+     "i": 5,
+     "text": "a",
+     "spoken": "a",
+     "startFrame": 42,
+     "endFrame": 44,
+     "emphasis": false
+    },
+    {
+     "i": 6,
+     "text": "partner.",
+     "spoken": "partner.",
+     "startFrame": 45,
+     "endFrame": 60,
+     "emphasis": true
+    },
+    {
+     "i": 7,
+     "text": "But",
+     "spoken": "But",
+     "startFrame": 81,
+     "endFrame": 87,
+     "emphasis": false
+    },
+    {
+     "i": 8,
+     "text": "if",
+     "spoken": "if",
+     "startFrame": 88,
+     "endFrame": 91,
+     "emphasis": false
+    },
+    {
+     "i": 9,
+     "text": "they",
+     "spoken": "they",
+     "startFrame": 91,
+     "endFrame": 94,
+     "emphasis": false
+    },
+    {
+     "i": 10,
+     "text": "suddenly",
+     "spoken": "suddenly",
+     "startFrame": 95,
+     "endFrame": 107,
+     "emphasis": false
+    },
+    {
+     "i": 11,
+     "text": "passed",
+     "spoken": "passed",
+     "startFrame": 107,
+     "endFrame": 116,
+     "emphasis": true
+    },
+    {
+     "i": 12,
+     "text": "away...",
+     "spoken": "away...",
+     "startFrame": 116,
+     "endFrame": 132,
+     "emphasis": true
+    },
+    {
+     "i": 13,
+     "text": "who",
+     "spoken": "who",
+     "startFrame": 138,
+     "endFrame": 143,
+     "emphasis": false
+    },
+    {
+     "i": 14,
+     "text": "would",
+     "spoken": "would",
+     "startFrame": 143,
+     "endFrame": 148,
+     "emphasis": false
+    },
+    {
+     "i": 15,
+     "text": "own",
+     "spoken": "own",
+     "startFrame": 148,
+     "endFrame": 153,
+     "emphasis": false
+    },
+    {
+     "i": 16,
+     "text": "their",
+     "spoken": "their",
+     "startFrame": 154,
+     "endFrame": 158,
+     "emphasis": false
+    },
+    {
+     "i": 17,
+     "text": "shares?",
+     "spoken": "shares?",
+     "startFrame": 158,
+     "endFrame": 175,
+     "emphasis": true
+    }
+   ],
+   "cues": {
+    "built": 10,
+    "partner": 45,
+    "suddenly": 95,
+    "passed": 107,
+    "who": 138,
+    "shares": 158
+   }
+  },
+  {
+   "id": "s2",
+   "name": "OwnershipRisk",
+   "label": "THE PROBLEM",
+   "accent": "orange",
+   "mood": "tense2",
+   "start": 198,
+   "duration": 298,
+   "voStart": 206,
+   "voFrames": 270,
+   "voEnd": 476,
+   "voFile": "audio/vo/s2.wav",
+   "words": [
+    {
+     "i": 18,
+     "text": "Their",
+     "spoken": "Their",
+     "startFrame": 206,
+     "endFrame": 209,
+     "emphasis": false
+    },
+    {
+     "i": 19,
+     "text": "shares",
+     "spoken": "shares",
+     "startFrame": 210,
+     "endFrame": 220,
+     "emphasis": false
+    },
+    {
+     "i": 20,
+     "text": "may",
+     "spoken": "may",
+     "startFrame": 220,
+     "endFrame": 224,
+     "emphasis": false
+    },
+    {
+     "i": 21,
+     "text": "pass",
+     "spoken": "pass",
+     "startFrame": 225,
+     "endFrame": 232,
+     "emphasis": false
+    },
+    {
+     "i": 22,
+     "text": "to",
+     "spoken": "to",
+     "startFrame": 232,
+     "endFrame": 237,
+     "emphasis": false
+    },
+    {
+     "i": 23,
+     "text": "their",
+     "spoken": "their",
+     "startFrame": 237,
+     "endFrame": 241,
+     "emphasis": false
+    },
+    {
+     "i": 24,
+     "text": "estate.",
+     "spoken": "estate.",
+     "startFrame": 241,
+     "endFrame": 257,
+     "emphasis": true
+    },
+    {
+     "i": 25,
+     "text": "You",
+     "spoken": "You",
+     "startFrame": 279,
+     "endFrame": 282,
+     "emphasis": false
+    },
+    {
+     "i": 26,
+     "text": "could",
+     "spoken": "could",
+     "startFrame": 283,
+     "endFrame": 288,
+     "emphasis": false
+    },
+    {
+     "i": 27,
+     "text": "end",
+     "spoken": "end",
+     "startFrame": 288,
+     "endFrame": 294,
+     "emphasis": false
+    },
+    {
+     "i": 28,
+     "text": "up",
+     "spoken": "up",
+     "startFrame": 294,
+     "endFrame": 298,
+     "emphasis": false
+    },
+    {
+     "i": 29,
+     "text": "sharing",
+     "spoken": "sharing",
+     "startFrame": 298,
+     "endFrame": 308,
+     "emphasis": true
+    },
+    {
+     "i": 30,
+     "text": "ownership",
+     "spoken": "ownership",
+     "startFrame": 308,
+     "endFrame": 320,
+     "emphasis": true
+    },
+    {
+     "i": 31,
+     "text": "with",
+     "spoken": "with",
+     "startFrame": 321,
+     "endFrame": 325,
+     "emphasis": false
+    },
+    {
+     "i": 32,
+     "text": "people",
+     "spoken": "people",
+     "startFrame": 325,
+     "endFrame": 334,
+     "emphasis": false
+    },
+    {
+     "i": 33,
+     "text": "who",
+     "spoken": "who",
+     "startFrame": 335,
+     "endFrame": 337,
+     "emphasis": false
+    },
+    {
+     "i": 34,
+     "text": "never",
+     "spoken": "never",
+     "startFrame": 338,
+     "endFrame": 347,
+     "emphasis": false
+    },
+    {
+     "i": 35,
+     "text": "planned",
+     "spoken": "planned",
+     "startFrame": 347,
+     "endFrame": 354,
+     "emphasis": false
+    },
+    {
+     "i": 36,
+     "text": "to",
+     "spoken": "to",
+     "startFrame": 355,
+     "endFrame": 357,
+     "emphasis": false
+    },
+    {
+     "i": 37,
+     "text": "be",
+     "spoken": "be",
+     "startFrame": 357,
+     "endFrame": 361,
+     "emphasis": false
+    },
+    {
+     "i": 38,
+     "text": "involved.",
+     "spoken": "involved.",
+     "startFrame": 361,
+     "endFrame": 377,
+     "emphasis": false
+    },
+    {
+     "i": 39,
+     "text": "And",
+     "spoken": "And",
+     "startFrame": 399,
+     "endFrame": 404,
+     "emphasis": false
+    },
+    {
+     "i": 40,
+     "text": "their",
+     "spoken": "their",
+     "startFrame": 404,
+     "endFrame": 407,
+     "emphasis": false
+    },
+    {
+     "i": 41,
+     "text": "family",
+     "spoken": "family",
+     "startFrame": 408,
+     "endFrame": 419,
+     "emphasis": true
+    },
+    {
+     "i": 42,
+     "text": "may",
+     "spoken": "may",
+     "startFrame": 419,
+     "endFrame": 425,
+     "emphasis": false
+    },
+    {
+     "i": 43,
+     "text": "need",
+     "spoken": "need",
+     "startFrame": 425,
+     "endFrame": 431,
+     "emphasis": false
+    },
+    {
+     "i": 44,
+     "text": "cash,",
+     "spoken": "cash,",
+     "startFrame": 431,
+     "endFrame": 444,
+     "emphasis": true
+    },
+    {
+     "i": 45,
+     "text": "not",
+     "spoken": "not",
+     "startFrame": 450,
+     "endFrame": 456,
+     "emphasis": false
+    },
+    {
+     "i": 46,
+     "text": "shares.",
+     "spoken": "shares.",
+     "startFrame": 456,
+     "endFrame": 473,
+     "emphasis": false
+    }
+   ],
+   "cues": {
+    "estate": 43,
+    "sharing": 100,
+    "people": 127,
+    "involved": 163,
+    "family": 210,
+    "cash": 233,
+    "notShares": 258
+   }
+  },
+  {
+   "id": "s3",
+   "name": "Agreement",
+   "label": "THE AGREEMENT",
+   "accent": "cobalt",
+   "mood": "clear",
+   "start": 496,
+   "duration": 253,
+   "voStart": 504,
+   "voFrames": 221,
+   "voEnd": 725,
+   "voFile": "audio/vo/s3.wav",
+   "words": [
+    {
+     "i": 47,
+     "text": "A",
+     "spoken": "A",
+     "startFrame": 504,
+     "endFrame": 505,
+     "emphasis": false
+    },
+    {
+     "i": 48,
+     "text": "buy-sell",
+     "spoken": "buy-sell",
+     "startFrame": 506,
+     "endFrame": 516,
+     "emphasis": true
+    },
+    {
+     "i": 49,
+     "text": "agreement",
+     "spoken": "agreement",
+     "startFrame": 516,
+     "endFrame": 528,
+     "emphasis": true
+    },
+    {
+     "i": 50,
+     "text": "sets",
+     "spoken": "sets",
+     "startFrame": 528,
+     "endFrame": 537,
+     "emphasis": false
+    },
+    {
+     "i": 51,
+     "text": "out",
+     "spoken": "out",
+     "startFrame": 537,
+     "endFrame": 542,
+     "emphasis": false
+    },
+    {
+     "i": 52,
+     "text": "what",
+     "spoken": "what",
+     "startFrame": 542,
+     "endFrame": 546,
+     "emphasis": false
+    },
+    {
+     "i": 53,
+     "text": "happens",
+     "spoken": "happens",
+     "startFrame": 547,
+     "endFrame": 558,
+     "emphasis": false
+    },
+    {
+     "i": 54,
+     "text": "when",
+     "spoken": "when",
+     "startFrame": 558,
+     "endFrame": 563,
+     "emphasis": false
+    },
+    {
+     "i": 55,
+     "text": "a",
+     "spoken": "a",
+     "startFrame": 563,
+     "endFrame": 564,
+     "emphasis": false
+    },
+    {
+     "i": 56,
+     "text": "specific",
+     "spoken": "specific",
+     "startFrame": 564,
+     "endFrame": 579,
+     "emphasis": false
+    },
+    {
+     "i": 57,
+     "text": "event",
+     "spoken": "event",
+     "startFrame": 580,
+     "endFrame": 588,
+     "emphasis": true
+    },
+    {
+     "i": 58,
+     "text": "occurs:",
+     "spoken": "occurs:",
+     "startFrame": 588,
+     "endFrame": 603,
+     "emphasis": false
+    },
+    {
+     "i": 59,
+     "text": "who",
+     "spoken": "who",
+     "startFrame": 609,
+     "endFrame": 614,
+     "emphasis": false
+    },
+    {
+     "i": 60,
+     "text": "can",
+     "spoken": "can",
+     "startFrame": 614,
+     "endFrame": 619,
+     "emphasis": false
+    },
+    {
+     "i": 61,
+     "text": "buy",
+     "spoken": "buy",
+     "startFrame": 619,
+     "endFrame": 623,
+     "emphasis": true
+    },
+    {
+     "i": 62,
+     "text": "the",
+     "spoken": "the",
+     "startFrame": 623,
+     "endFrame": 625,
+     "emphasis": false
+    },
+    {
+     "i": 63,
+     "text": "shares,",
+     "spoken": "shares,",
+     "startFrame": 625,
+     "endFrame": 640,
+     "emphasis": false
+    },
+    {
+     "i": 64,
+     "text": "how",
+     "spoken": "how",
+     "startFrame": 647,
+     "endFrame": 653,
+     "emphasis": false
+    },
+    {
+     "i": 65,
+     "text": "the",
+     "spoken": "the",
+     "startFrame": 653,
+     "endFrame": 656,
+     "emphasis": false
+    },
+    {
+     "i": 66,
+     "text": "price",
+     "spoken": "price",
+     "startFrame": 657,
+     "endFrame": 665,
+     "emphasis": true
+    },
+    {
+     "i": 67,
+     "text": "is",
+     "spoken": "is",
+     "startFrame": 665,
+     "endFrame": 668,
+     "emphasis": false
+    },
+    {
+     "i": 68,
+     "text": "set,",
+     "spoken": "set,",
+     "startFrame": 668,
+     "endFrame": 678,
+     "emphasis": false
+    },
+    {
+     "i": 69,
+     "text": "and",
+     "spoken": "and",
+     "startFrame": 684,
+     "endFrame": 688,
+     "emphasis": false
+    },
+    {
+     "i": 70,
+     "text": "the",
+     "spoken": "the",
+     "startFrame": 689,
+     "endFrame": 692,
+     "emphasis": false
+    },
+    {
+     "i": 71,
+     "text": "terms",
+     "spoken": "terms",
+     "startFrame": 692,
+     "endFrame": 699,
+     "emphasis": false
+    },
+    {
+     "i": 72,
+     "text": "of",
+     "spoken": "of",
+     "startFrame": 700,
+     "endFrame": 703,
+     "emphasis": false
+    },
+    {
+     "i": 73,
+     "text": "the",
+     "spoken": "the",
+     "startFrame": 703,
+     "endFrame": 705,
+     "emphasis": false
+    },
+    {
+     "i": 74,
+     "text": "transfer.",
+     "spoken": "transfer.",
+     "startFrame": 706,
+     "endFrame": 723,
+     "emphasis": true
+    }
+   ],
+   "cues": {
+    "agreement": 20,
+    "event": 84,
+    "buy": 123,
+    "price": 161,
+    "terms": 196,
+    "transfer": 210
+   }
+  },
+  {
+   "id": "s4",
+   "name": "FundingGap",
+   "label": "THE FUNDING PROBLEM",
+   "accent": "red",
+   "mood": "gap",
+   "start": 749,
+   "duration": 209,
+   "voStart": 757,
+   "voFrames": 151,
+   "voEnd": 908,
+   "voFile": "audio/vo/s4.wav",
+   "words": [
+    {
+     "i": 75,
+     "text": "But",
+     "spoken": "But",
+     "startFrame": 757,
+     "endFrame": 761,
+     "emphasis": false
+    },
+    {
+     "i": 76,
+     "text": "here's",
+     "spoken": "here's",
+     "startFrame": 761,
+     "endFrame": 770,
+     "emphasis": false
+    },
+    {
+     "i": 77,
+     "text": "what",
+     "spoken": "what",
+     "startFrame": 770,
+     "endFrame": 775,
+     "emphasis": false
+    },
+    {
+     "i": 78,
+     "text": "many",
+     "spoken": "many",
+     "startFrame": 776,
+     "endFrame": 783,
+     "emphasis": false
+    },
+    {
+     "i": 79,
+     "text": "business",
+     "spoken": "business",
+     "startFrame": 784,
+     "endFrame": 796,
+     "emphasis": false
+    },
+    {
+     "i": 80,
+     "text": "owners",
+     "spoken": "owners",
+     "startFrame": 796,
+     "endFrame": 807,
+     "emphasis": false
+    },
+    {
+     "i": 81,
+     "text": "overlook:",
+     "spoken": "overlook:",
+     "startFrame": 807,
+     "endFrame": 822,
+     "emphasis": true
+    },
+    {
+     "i": 82,
+     "text": "an",
+     "spoken": "an",
+     "startFrame": 828,
+     "endFrame": 833,
+     "emphasis": false
+    },
+    {
+     "i": 83,
+     "text": "agreement",
+     "spoken": "agreement",
+     "startFrame": 833,
+     "endFrame": 846,
+     "emphasis": false
+    },
+    {
+     "i": 84,
+     "text": "doesn't",
+     "spoken": "doesn't",
+     "startFrame": 847,
+     "endFrame": 857,
+     "emphasis": true
+    },
+    {
+     "i": 85,
+     "text": "give",
+     "spoken": "give",
+     "startFrame": 857,
+     "endFrame": 862,
+     "emphasis": false
+    },
+    {
+     "i": 86,
+     "text": "you",
+     "spoken": "you",
+     "startFrame": 863,
+     "endFrame": 866,
+     "emphasis": false
+    },
+    {
+     "i": 87,
+     "text": "the",
+     "spoken": "the",
+     "startFrame": 866,
+     "endFrame": 870,
+     "emphasis": false
+    },
+    {
+     "i": 88,
+     "text": "cash",
+     "spoken": "cash",
+     "startFrame": 870,
+     "endFrame": 878,
+     "emphasis": true
+    },
+    {
+     "i": 89,
+     "text": "to",
+     "spoken": "to",
+     "startFrame": 878,
+     "endFrame": 881,
+     "emphasis": false
+    },
+    {
+     "i": 90,
+     "text": "buy",
+     "spoken": "buy",
+     "startFrame": 881,
+     "endFrame": 885,
+     "emphasis": false
+    },
+    {
+     "i": 91,
+     "text": "the",
+     "spoken": "the",
+     "startFrame": 885,
+     "endFrame": 887,
+     "emphasis": false
+    },
+    {
+     "i": 92,
+     "text": "shares.",
+     "spoken": "shares.",
+     "startFrame": 888,
+     "endFrame": 905,
+     "emphasis": false
+    }
+   ],
+   "cues": {
+    "overlook": 58,
+    "agreement": 84,
+    "doesnt": 98,
+    "cash": 121,
+    "buy": 132
+   }
+  },
+  {
+   "id": "s5",
+   "name": "InsuranceSolution",
+   "label": "THE FUNDING",
+   "accent": "teal",
+   "mood": "resolve",
+   "start": 958,
+   "duration": 270,
+   "voStart": 966,
+   "voFrames": 202,
+   "voEnd": 1168,
+   "voFile": "audio/vo/s5.wav",
+   "words": [
+    {
+     "i": 93,
+     "text": "Properly",
+     "spoken": "Properly",
+     "startFrame": 966,
+     "endFrame": 974,
+     "emphasis": false
+    },
+    {
+     "i": 94,
+     "text": "structured",
+     "spoken": "structured",
+     "startFrame": 974,
+     "endFrame": 986,
+     "emphasis": false
+    },
+    {
+     "i": 95,
+     "text": "insurance",
+     "spoken": "insurance",
+     "startFrame": 987,
+     "endFrame": 999,
+     "emphasis": true
+    },
+    {
+     "i": 96,
+     "text": "can",
+     "spoken": "can",
+     "startFrame": 999,
+     "endFrame": 1003,
+     "emphasis": false
+    },
+    {
+     "i": 97,
+     "text": "help",
+     "spoken": "help",
+     "startFrame": 1004,
+     "endFrame": 1010,
+     "emphasis": false
+    },
+    {
+     "i": 98,
+     "text": "fund",
+     "spoken": "fund",
+     "startFrame": 1010,
+     "endFrame": 1016,
+     "emphasis": true
+    },
+    {
+     "i": 99,
+     "text": "the",
+     "spoken": "the",
+     "startFrame": 1016,
+     "endFrame": 1019,
+     "emphasis": false
+    },
+    {
+     "i": 100,
+     "text": "buyout,",
+     "spoken": "buyout,",
+     "startFrame": 1020,
+     "endFrame": 1032,
+     "emphasis": true
+    },
+    {
+     "i": 101,
+     "text": "subject",
+     "spoken": "subject",
+     "startFrame": 1037,
+     "endFrame": 1050,
+     "emphasis": true
+    },
+    {
+     "i": 102,
+     "text": "to",
+     "spoken": "to",
+     "startFrame": 1050,
+     "endFrame": 1053,
+     "emphasis": false
+    },
+    {
+     "i": 103,
+     "text": "policy",
+     "spoken": "policy",
+     "startFrame": 1053,
+     "endFrame": 1065,
+     "emphasis": true
+    },
+    {
+     "i": 104,
+     "text": "terms,",
+     "spoken": "terms,",
+     "startFrame": 1065,
+     "endFrame": 1078,
+     "emphasis": false
+    },
+    {
+     "i": 105,
+     "text": "claims",
+     "spoken": "claims",
+     "startFrame": 1084,
+     "endFrame": 1093,
+     "emphasis": true
+    },
+    {
+     "i": 106,
+     "text": "requirements,",
+     "spoken": "requirements,",
+     "startFrame": 1094,
+     "endFrame": 1114,
+     "emphasis": false
+    },
+    {
+     "i": 107,
+     "text": "and",
+     "spoken": "and",
+     "startFrame": 1119,
+     "endFrame": 1124,
+     "emphasis": false
+    },
+    {
+     "i": 108,
+     "text": "how",
+     "spoken": "how",
+     "startFrame": 1124,
+     "endFrame": 1130,
+     "emphasis": false
+    },
+    {
+     "i": 109,
+     "text": "the",
+     "spoken": "the",
+     "startFrame": 1130,
+     "endFrame": 1133,
+     "emphasis": false
+    },
+    {
+     "i": 110,
+     "text": "arrangement",
+     "spoken": "arrangement",
+     "startFrame": 1133,
+     "endFrame": 1147,
+     "emphasis": false
+    },
+    {
+     "i": 111,
+     "text": "is",
+     "spoken": "is",
+     "startFrame": 1147,
+     "endFrame": 1150,
+     "emphasis": false
+    },
+    {
+     "i": 112,
+     "text": "set",
+     "spoken": "set",
+     "startFrame": 1150,
+     "endFrame": 1156,
+     "emphasis": false
+    },
+    {
+     "i": 113,
+     "text": "up.",
+     "spoken": "up.",
+     "startFrame": 1156,
+     "endFrame": 1163,
+     "emphasis": false
+    }
+   ],
+   "cues": {
+    "insurance": 29,
+    "fund": 52,
+    "buyout": 62,
+    "subject": 79,
+    "terms": 107,
+    "claims": 126,
+    "arrangement": 175
+   }
+  },
+  {
+   "id": "s6",
+   "name": "CallToAction",
+   "label": "NEXT STEP",
+   "accent": "teal",
+   "mood": "resolve",
+   "start": 1228,
+   "duration": 345,
+   "voStart": 1236,
+   "voFrames": 217,
+   "voEnd": 1453,
+   "voFile": "audio/vo/s6.wav",
+   "words": [
+    {
+     "i": 114,
+     "text": "If",
+     "spoken": "If",
+     "startFrame": 1236,
+     "endFrame": 1239,
+     "emphasis": false
+    },
+    {
+     "i": 115,
+     "text": "you",
+     "spoken": "you",
+     "startFrame": 1239,
+     "endFrame": 1242,
+     "emphasis": false
+    },
+    {
+     "i": 116,
+     "text": "share",
+     "spoken": "share",
+     "startFrame": 1242,
+     "endFrame": 1249,
+     "emphasis": false
+    },
+    {
+     "i": 117,
+     "text": "your",
+     "spoken": "your",
+     "startFrame": 1249,
+     "endFrame": 1253,
+     "emphasis": false
+    },
+    {
+     "i": 118,
+     "text": "business",
+     "spoken": "business",
+     "startFrame": 1253,
+     "endFrame": 1265,
+     "emphasis": false
+    },
+    {
+     "i": 119,
+     "text": "with",
+     "spoken": "with",
+     "startFrame": 1265,
+     "endFrame": 1271,
+     "emphasis": false
+    },
+    {
+     "i": 120,
+     "text": "other",
+     "spoken": "other",
+     "startFrame": 1271,
+     "endFrame": 1277,
+     "emphasis": false
+    },
+    {
+     "i": 121,
+     "text": "shareholders,",
+     "spoken": "shareholders,",
+     "startFrame": 1278,
+     "endFrame": 1300,
+     "emphasis": true
+    },
+    {
+     "i": 122,
+     "text": "don't",
+     "spoken": "don't",
+     "startFrame": 1306,
+     "endFrame": 1313,
+     "emphasis": false
+    },
+    {
+     "i": 123,
+     "text": "leave",
+     "spoken": "leave",
+     "startFrame": 1314,
+     "endFrame": 1319,
+     "emphasis": false
+    },
+    {
+     "i": 124,
+     "text": "succession",
+     "spoken": "succession",
+     "startFrame": 1319,
+     "endFrame": 1334,
+     "emphasis": true
+    },
+    {
+     "i": 125,
+     "text": "to",
+     "spoken": "to",
+     "startFrame": 1334,
+     "endFrame": 1337,
+     "emphasis": false
+    },
+    {
+     "i": 126,
+     "text": "chance.",
+     "spoken": "chance.",
+     "startFrame": 1337,
+     "endFrame": 1355,
+     "emphasis": true
+    },
+    {
+     "i": 127,
+     "text": "Book",
+     "spoken": "Book",
+     "startFrame": 1376,
+     "endFrame": 1383,
+     "emphasis": false
+    },
+    {
+     "i": 128,
+     "text": "a",
+     "spoken": "a",
+     "startFrame": 1383,
+     "endFrame": 1385,
+     "emphasis": false
+    },
+    {
+     "i": 129,
+     "text": "15-minute",
+     "spoken": "fifteen-minute",
+     "startFrame": 1385,
+     "endFrame": 1402,
+     "emphasis": true
+    },
+    {
+     "i": 130,
+     "text": "shareholder",
+     "spoken": "shareholder",
+     "startFrame": 1402,
+     "endFrame": 1416,
+     "emphasis": false
+    },
+    {
+     "i": 131,
+     "text": "continuity",
+     "spoken": "continuity",
+     "startFrame": 1417,
+     "endFrame": 1435,
+     "emphasis": false
+    },
+    {
+     "i": 132,
+     "text": "review.",
+     "spoken": "review.",
+     "startFrame": 1435,
+     "endFrame": 1450,
+     "emphasis": true
+    }
+   ],
+   "cues": {
+    "shareholders": 50,
+    "succession": 91,
+    "chance": 109,
+    "book": 148,
+    "review": 207
+   }
+  }
+ ],
+ "captionPages": [
+  {
+   "from": 0,
+   "to": 4,
+   "start": 3,
+   "end": 34
+  },
+  {
+   "from": 4,
+   "to": 7,
+   "start": 34,
+   "end": 69
+  },
+  {
+   "from": 7,
+   "to": 11,
+   "start": 78,
+   "end": 104
+  },
+  {
+   "from": 11,
+   "to": 13,
+   "start": 104,
+   "end": 135
+  },
+  {
+   "from": 13,
+   "to": 18,
+   "start": 135,
+   "end": 184
+  },
+  {
+   "from": 18,
+   "to": 22,
+   "start": 203,
+   "end": 229
+  },
+  {
+   "from": 22,
+   "to": 25,
+   "start": 229,
+   "end": 266
+  },
+  {
+   "from": 25,
+   "to": 30,
+   "start": 276,
+   "end": 305
+  },
+  {
+   "from": 30,
+   "to": 34,
+   "start": 305,
+   "end": 335
+  },
+  {
+   "from": 34,
+   "to": 39,
+   "start": 335,
+   "end": 386
+  },
+  {
+   "from": 39,
+   "to": 44,
+   "start": 396,
+   "end": 428
+  },
+  {
+   "from": 44,
+   "to": 47,
+   "start": 428,
+   "end": 482
+  },
+  {
+   "from": 47,
+   "to": 52,
+   "start": 501,
+   "end": 539
+  },
+  {
+   "from": 52,
+   "to": 57,
+   "start": 539,
+   "end": 577
+  },
+  {
+   "from": 57,
+   "to": 63,
+   "start": 577,
+   "end": 622
+  },
+  {
+   "from": 63,
+   "to": 69,
+   "start": 622,
+   "end": 681
+  },
+  {
+   "from": 69,
+   "to": 75,
+   "start": 681,
+   "end": 732
+  },
+  {
+   "from": 75,
+   "to": 80,
+   "start": 754,
+   "end": 793
+  },
+  {
+   "from": 80,
+   "to": 84,
+   "start": 793,
+   "end": 844
+  },
+  {
+   "from": 84,
+   "to": 90,
+   "start": 844,
+   "end": 878
+  },
+  {
+   "from": 90,
+   "to": 93,
+   "start": 878,
+   "end": 914
+  },
+  {
+   "from": 93,
+   "to": 96,
+   "start": 963,
+   "end": 996
+  },
+  {
+   "from": 96,
+   "to": 101,
+   "start": 996,
+   "end": 1034
+  },
+  {
+   "from": 101,
+   "to": 105,
+   "start": 1034,
+   "end": 1081
+  },
+  {
+   "from": 105,
+   "to": 109,
+   "start": 1081,
+   "end": 1127
+  },
+  {
+   "from": 109,
+   "to": 114,
+   "start": 1127,
+   "end": 1172
+  },
+  {
+   "from": 114,
+   "to": 120,
+   "start": 1233,
+   "end": 1268
+  },
+  {
+   "from": 120,
+   "to": 124,
+   "start": 1268,
+   "end": 1316
+  },
+  {
+   "from": 124,
+   "to": 127,
+   "start": 1316,
+   "end": 1364
+  },
+  {
+   "from": 127,
+   "to": 130,
+   "start": 1373,
+   "end": 1399
+  },
+  {
+   "from": 130,
+   "to": 133,
+   "start": 1399,
+   "end": 1459
+  }
+ ]
+}
